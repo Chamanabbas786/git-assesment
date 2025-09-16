@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator</title>
+    </head>
+    <body>
+        <table>
+            <tr>
+                <td colspan="5"><button value="" id="dis"></button></td>
+            </tr>
+            <tr>
+                <td><button value="1" id="1" onclick="display(value)">1</button></td>
+                <td><button value="2" id="2" onclick="display(value)">2</button></td>
+                <td><button value="3" id="3" onclick="display(value)">3</button></td>
+                <td><button value="+" id="+" onclick="display(value)">+</button></td>
+            </tr>
+            <tr>
+                <td><button value="=" id="=" onclick="result()">=</button></td>
+            </tr>
+        </table>
+        <p id="demo1"></p>
+        <script>
+            var arrval=[],i=0,index=0,operator;
+            function display(value)
+            {
+              
+                if(i==0)
+                {
+                  arrval[i++]=value;
+                }
+                if(value>=0 && value<=9)
+                    {
+                        if(arrval[i-1]>=0&& arrval[i-1]<=9)
+                        {
+                            if(arrval[i-1]<100) 
+                            {
+                            arr[i++]=arrval[i]+(arrval[i-1]*10);
+                            }
+                            else if(arrval[i]<1000)
+                           {
+                            arrval[i++]= arrval[i]+(arrval[i-1]*100);
+                           }
+                           else if(arrval[i]<10000)
+                           {
+                           arrval[i++] =arrval[i]+(arrval[i-1]*1000);
+                           }
+                        }
+                        else
+                        {
+                           arrval[i++]=value;
+                        
+
+                        }
+                    }
+                else
+                {
+                  arrval[i]=value;
+                  operator=value;
+                  index=i;
+                  i++;
+                  
+                }
+            document.getElementById("dis").innerHTML+=value;   
+            }
+            function result()
+            {
+               if(operator=='+')
+               {
+                document.getElementById("dis").innerHTML=arrval[index-1]+arrval[i-1];
+               }
+               
+
+            }
+           
+
+            
+
+            
+        </script>
+    </body>
+</html>
